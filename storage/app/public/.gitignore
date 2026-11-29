@@ -6,3 +6,7 @@
 !blogs/covers/*.jpeg
 !blogs/covers/*.png
 !blogs/covers/*.webp
+!blogs/shields-trophies-gallery/
+!blogs/shields-trophies-gallery/*.jpg
+!blogs/ad-companies-2027-gallery/
+!blogs/ad-companies-2027-gallery/*.jpg
