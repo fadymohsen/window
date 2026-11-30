@@ -60,7 +60,10 @@ class BlogController extends Controller
      */
     public function show(Blog $blog)
     {
+        abort_if(!$blog->is_published, 404);
+
         $relatedBlogs = Blog::withTranslation()
+            ->where('is_published', true)
             ->where('id', '!=', $blog->id)
             ->latest()
             ->limit(3)
