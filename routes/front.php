@@ -59,6 +59,18 @@ Route::get('/blog.php', function () {
     }
     return Redirect::to("/ar/blogs", 301);
 });
+
+// Locale-prefixed variant: /ar/blog.php?id=X (legacy GSC-indexed URL)
+Route::get('{locale}/blog.php', function ($locale) {
+    $id = request('id');
+    if ($id) {
+        $blog = \App\Models\Blog::find($id);
+        if ($blog) {
+            return Redirect::to("/{$locale}/blogs/{$blog->slug}", 301);
+        }
+    }
+    return Redirect::to("/{$locale}/blogs", 301);
+})->where('locale', 'ar|en');
 Route::get('/portofolio.php', function () {
     $id = request('id');
     if ($id) {
