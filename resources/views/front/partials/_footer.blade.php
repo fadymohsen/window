@@ -85,6 +85,7 @@
 
         <hr class="my-4" style="border-color: rgba(255,255,255,0.15);">
         <p class="mb-0 text-center text-gr" style="font-size: 0.85rem;">@lang('custom.copyright') {{ date('Y') }} &copy;.</p>
+        <p class="mb-0 text-center text-gr mt-2" style="font-size: 0.8rem;">Powered by <a href="https://veliq.co" target="_blank" rel="noopener" style="color: #f9a11b; text-decoration: none;">VELIQ</a></p>
     </div>
 </footer>
 
