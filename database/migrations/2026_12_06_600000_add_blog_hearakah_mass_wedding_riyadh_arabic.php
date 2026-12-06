@@ -17,16 +17,16 @@ return new class extends Migration
             return;
         }
 
+        $cover = $this->buildCover();
+
         $blogId = DB::table('blogs')->insertGetId([
             'slug'         => $this->slug,
-            'cover'        => null,
+            'cover'        => $cover,
             'user_id'      => null,
             'is_published' => true,
             'created_at'   => now(),
             'updated_at'   => now(),
         ]);
-
-        $this->processCover($blogId);
 
         DB::table('blog_translations')->insert([
             'blog_id'          => $blogId,
@@ -53,11 +53,11 @@ return new class extends Migration
         }
     }
 
-    private function processCover(int $blogId): void
+    private function buildCover(): string
     {
         $source = base_path('resources/blog-assets/window-adv-hearakah-mass-wedding-riyadh.jpg');
         if (!is_file($source)) {
-            return;
+            return $this->coverPath;
         }
 
         $destination = storage_path('app/public/' . $this->coverPath);
@@ -71,7 +71,7 @@ return new class extends Migration
             ->encode(new AutoEncoder('webp', quality: 75))
             ->save($destination);
 
-        DB::table('blogs')->where('id', $blogId)->update(['cover' => $this->coverPath]);
+        return $this->coverPath;
     }
 
     private function getArabicContent(): string
