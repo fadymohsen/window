@@ -101,28 +101,25 @@
 }
 </script>
 
-{{-- FAQPage Schema - auto-extracted from blog content --}}
+{{-- FAQPage Schema - auto-extracted from blog content (only when visible FAQ section exists) --}}
 @php
     $faqItems = [];
-    if (preg_match_all('/<h3[^>]*>(.*?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/s', $blogDescription, $matches, PREG_SET_ORDER)) {
-        // Only capture Q&A pairs that appear after an FAQ-related heading
-        $faqSectionPos = false;
-        foreach (['الأسئلة الشائعة', 'Frequently Asked', 'FAQ', 'أسئلة شائعة'] as $faqHeading) {
-            $pos = mb_stripos($blogDescription, $faqHeading);
-            if ($pos !== false) {
-                $faqSectionPos = $pos;
-                break;
-            }
+    $faqSectionPos = false;
+    foreach (['الأسئلة الشائعة', 'Frequently Asked', 'FAQ', 'أسئلة شائعة'] as $faqHeading) {
+        $pos = mb_stripos($blogDescription, $faqHeading);
+        if ($pos !== false) {
+            $faqSectionPos = $pos;
+            break;
         }
-        if ($faqSectionPos !== false) {
-            $faqContent = mb_substr($blogDescription, $faqSectionPos);
-            if (preg_match_all('/<h3[^>]*>(.*?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/s', $faqContent, $faqMatches, PREG_SET_ORDER)) {
-                foreach ($faqMatches as $m) {
-                    $faqItems[] = [
-                        'question' => strip_tags($m[1]),
-                        'answer' => strip_tags($m[2]),
-                    ];
-                }
+    }
+    if ($faqSectionPos !== false) {
+        $faqContent = mb_substr($blogDescription, $faqSectionPos);
+        if (preg_match_all('/<h3[^>]*>(.*?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/s', $faqContent, $faqMatches, PREG_SET_ORDER)) {
+            foreach ($faqMatches as $m) {
+                $faqItems[] = [
+                    'question' => strip_tags($m[1]),
+                    'answer' => strip_tags($m[2]),
+                ];
             }
         }
     }
@@ -132,6 +129,7 @@
 {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "{{ route('front.blogs.show', $blog) }}#faqpage",
     "mainEntity": [
         @foreach($faqItems as $faq)
         {

@@ -98,6 +98,7 @@
 {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "{{ route('front.services.show', $service) }}#faqpage",
     "mainEntity": [
         {
             "@type": "Question",

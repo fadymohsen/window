@@ -10,7 +10,7 @@
 <body class="min-vh-100 d-flex flex-column">
     <!-- Page Preloader -->
     <div id="preloader">
-        <img src="{{ asset('front/images/window-final logo-1.png') }}" alt="Loading..." class="preloader-logo">
+        <img src="{{ asset('front/images/window-final logo-1.png') }}" alt="" aria-hidden="true" class="preloader-logo">
         <div class="preloader-spinner"></div>
     </div>
 

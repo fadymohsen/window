@@ -1,5 +1,10 @@
 <?php
 
+// Permanently redirect root URL to Arabic home (T08)
+Route::get('/', function () {
+    return redirect('/ar', 301);
+});
+
     include 'front.php';
     include 'dashboard.php';
 

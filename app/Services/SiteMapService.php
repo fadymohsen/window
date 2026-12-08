@@ -16,16 +16,10 @@ class SiteMapService
 
         $ogImageUrl = asset('front/images/og-image.jpeg');
 
-        // Add root URL
+        // Note: root URL / is intentionally excluded from sitemap.
+        // It permanently redirects to /ar and is not a canonical page.
+
         $baseUrl = rtrim(config('app.url'), '/');
-        $rootUrl = Url::create($baseUrl . '/')
-            ->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)
-            ->setPriority(1.0)
-            ->addImage($ogImageUrl);
-        foreach ($locales as $altLocale) {
-            $rootUrl->addAlternate($baseUrl . "/{$altLocale}", $altLocale);
-        }
-        $sitemap->add($rootUrl);
 
         $staticRoutes = [
             'front.home'           => ['changeFreq' => Url::CHANGE_FREQUENCY_WEEKLY,  'priority' => 1.0, 'image' => $ogImageUrl],
@@ -48,6 +42,8 @@ class SiteMapService
                 foreach ($locales as $altLocale) {
                     $url->addAlternate(self::localizedRoute($routeName, [], $altLocale), $altLocale);
                 }
+                // x-default points to English as the international default
+                $url->addAlternate(self::localizedRoute($routeName, [], 'en'), 'x-default');
 
                 $sitemap->add($url);
             }
@@ -68,6 +64,7 @@ class SiteMapService
                     foreach ($locales as $altLocale) {
                         $url->addAlternate(self::localizedRoute('front.blogs.show', [$blog->slug], $altLocale), $altLocale);
                     }
+                    $url->addAlternate(self::localizedRoute('front.blogs.show', [$blog->slug], 'en'), 'x-default');
 
                     $sitemap->add($url);
                 }
@@ -89,6 +86,7 @@ class SiteMapService
                     foreach ($locales as $altLocale) {
                         $url->addAlternate(self::localizedRoute('front.services.show', [$service->slug], $altLocale), $altLocale);
                     }
+                    $url->addAlternate(self::localizedRoute('front.services.show', [$service->slug], 'en'), 'x-default');
 
                     $sitemap->add($url);
                 }

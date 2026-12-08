@@ -35,8 +35,15 @@
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
     # Redirect ?page=1 to canonical URL (removes redundant first-page parameter)
+    # Only fires on clean paths — index.php/ variants are already handled above (D01)
     RewriteCond %{QUERY_STRING} ^page=1$
+    RewriteCond %{REQUEST_URI} !^/index\.php
     RewriteRule ^(.*)$ /$1? [L,R=301]
+
+    # T13: Explicit locale-root trailing-slash fix.
+    # Generic %1 backreference can produce /public/ar on some host configs.
+    # This rule fires first and redirects /ar/ and /en/ to their canonical paths.
+    RewriteRule ^(ar|en)/?$ /$1 [L,R=301,NE]
 
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d

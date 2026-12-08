@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /dashboard/
 Disallow: /_debugbar/
-Allow: /public/index.php
 Disallow: /public/
 
 # Block only AJAX load-more endpoints, not content pages

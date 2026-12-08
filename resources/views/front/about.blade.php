@@ -263,6 +263,7 @@
 {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "{{ route('front.about') }}#faqpage",
     "mainEntity": [
         @for($i = 1; $i <= 5; $i++)
         {
