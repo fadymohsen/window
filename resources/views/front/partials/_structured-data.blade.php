@@ -158,12 +158,7 @@
     "publisher": {
         "@id": "{{ $baseUrl }}/#organization"
     },
-    "inLanguage": ["ar", "en"],
-    "potentialAction": {
-        "@type": "SearchAction",
-        "target": "{{ $baseUrl }}/{{ app()->getLocale() }}/services?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-    }
+    "inLanguage": ["ar", "en"]
 }
 </script>
 

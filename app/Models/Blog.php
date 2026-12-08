@@ -73,6 +73,8 @@ class Blog extends Model implements TranslatableContract
 
     public function getDisplayImageAttribute()
     {
-        return asset('storage/' . $this->cover);
+        return $this->cover
+            ? asset('storage/' . $this->cover)
+            : asset('front/images/og-image.jpeg');
     }
 }

@@ -20,7 +20,7 @@
         "@type": "ListItem",
         "position": 1,
         "name": "{{ __('custom.home') }}",
-        "item": "{{ rtrim(config('app.url'), '/') }}/"
+        "item": "{{ route('front.home') }}"
     }]
 }
 </script>
@@ -41,6 +41,23 @@
             "@type": "ImageObject",
             "url": "{{ asset('android-chrome-512x512.png') }}"
         }
+    }
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "{{ route('front.home') }}#webpage",
+    "url": "{{ route('front.home') }}",
+    "name": "{{ __('custom.home-meta-title') }}",
+    "description": "{{ __('custom.home-meta-description') }}",
+    "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".header_about_warning", ".text-gr", "h1", "h2"]
+    },
+    "isPartOf": {
+        "@id": "{{ rtrim(config('app.url'), '/') }}/#website"
     }
 }
 </script>

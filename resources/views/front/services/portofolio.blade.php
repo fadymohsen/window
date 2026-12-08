@@ -21,7 +21,7 @@
         "@type": "ListItem",
         "position": 1,
         "name": "{{ __('custom.home') }}",
-        "item": "{{ rtrim(config('app.url'), '/') }}/"
+        "item": "{{ route('front.home') }}"
     }, {
         "@type": "ListItem",
         "position": 2,

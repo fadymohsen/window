@@ -109,16 +109,16 @@ return [
     'home-meta-description' => 'Window Advertising — leading advertising agency in Riyadh, Saudi Arabia with 25+ years of experience. Event planning, conference organization, exhibition booths, project fences, promotional gifts, stickers, profile design, catalog design, identity design & video production. Get a free quote.',
     'home-meta-keywords' => 'advertising agency Riyadh, advertising company Saudi Arabia, event planning Riyadh, conference organization, exhibition booths, project fences, promotional gifts, stickers printing, profile design, report design, catalog design, identity design, video production, Window Advertising',
 
-    'about-meta-title' => 'About Window Advertising Agency | Window Advertising Agency Riyadh',
-    'about-meta-description' => 'Window Advertising Agency — About Window Advertising Agency. Leading advertising agency in Riyadh with 25+ years of experience delivering premium advertising & branding solutions in Saudi Arabia.',
+    'about-meta-title' => 'About Window Advertising Agency | 25+ Years in Riyadh',
+    'about-meta-description' => 'Founded in 2000, Window Advertising Agency has delivered 5,000+ advertising projects for 2,000+ clients across Saudi Arabia. Specialists in event management, exhibition booths, signage, branding & promotional gifts in Riyadh.',
     'about-meta-keywords' => 'about window advertising agency, about window advertising agency riyadh, about window advertising agency saudi arabia, window advertising agency, advertising agency riyadh',
 
-    'contacts-meta-title' => 'Contact Us | Window Advertising Agency Riyadh',
-    'contacts-meta-description' => 'Window Advertising Agency — Contact Us. Leading advertising agency in Riyadh with 25+ years of experience delivering premium advertising & branding solutions in Saudi Arabia.',
+    'contacts-meta-title' => 'Contact Window Advertising Agency | Free Quote — Riyadh',
+    'contacts-meta-description' => 'Get a free quote from Window Advertising Agency in Riyadh. Call +966592945557 or WhatsApp us for event management, exhibition booths, signage, branding & promotional gifts across Saudi Arabia.',
     'contacts-meta-keywords' => 'contact us, contact us riyadh, contact us saudi arabia, window advertising agency, advertising agency riyadh',
 
-    'blogs-meta-title' => 'Window Advertising Blog | Window Advertising Agency Riyadh',
-    'blogs-meta-description' => 'Window Advertising Agency — Window Advertising Blog. Leading advertising agency in Riyadh with 25+ years of experience delivering premium advertising & branding solutions in Saudi Arabia.',
+    'blogs-meta-title' => 'Advertising & Branding Blog | Window Advertising Agency Riyadh',
+    'blogs-meta-description' => 'Expert guides on advertising, branding, event management, exhibition booths, signage & promotional gifts in Saudi Arabia — from Window Advertising Agency with 25+ years of Riyadh market expertise.',
     'blogs-meta-keywords' => 'window advertising blog, window advertising blog riyadh, window advertising blog saudi arabia, window advertising agency, advertising agency riyadh',
 
     'services-meta-title' => 'Advertising Services Riyadh | Events & Branding | Window',

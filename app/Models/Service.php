@@ -68,6 +68,8 @@ class Service extends Model implements ContractsTranslatable
 
     public function getDisplayImageAttribute()
     {
-        return asset('storage/' . $this->image);
+        return $this->image
+            ? asset('storage/' . $this->image)
+            : asset('front/images/og-image.jpeg');
     }
 }
