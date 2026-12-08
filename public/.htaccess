@@ -43,7 +43,10 @@
     # T13: Explicit locale-root trailing-slash fix.
     # Generic %1 backreference can produce /public/ar on some host configs.
     # This rule fires first and redirects /ar/ and /en/ to their canonical paths.
-    RewriteRule ^(ar|en)/?$ /$1 [L,R=301,NE]
+    # NOTE: Must use /$ (not /?$) so the rule only matches /ar/ and /en/ WITH
+    # a trailing slash. Using /?$ would also match /ar and /en themselves,
+    # causing an infinite redirect loop for those URLs.
+    RewriteRule ^(ar|en)/$ /$1 [L,R=301,NE]
 
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
