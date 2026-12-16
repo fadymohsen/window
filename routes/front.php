@@ -9,6 +9,13 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
+// P1 | GSC 404 — truncated slug "/ar/blogs/window-" has no matching blog
+// (multiple valid blogs start with window- but none equals "window-" alone).
+// Registered before the localized group so it matches before resource binding.
+Route::get('{locale}/blogs/window-', function (string $locale) {
+    return Redirect::to("/{$locale}/blogs", 301);
+})->where('locale', 'ar|en');
+
 Route::name('front.')
     ->prefix(LaravelLocalization::setLocale())
     ->middleware([ 'localeSessionRedirect', 'localizationRedirect', 'localeViewPath' ])

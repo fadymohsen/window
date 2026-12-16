@@ -2,7 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /dashboard/
 Disallow: /_debugbar/
-Disallow: /public/
+# /public/ removed — doc root is public/, so /public/* are legacy redirect sources
+# that Google must be able to crawl in order to follow migration 301s
 
 # Block only AJAX load-more endpoints, not content pages
 Disallow: /*/services/*/portofoliols/

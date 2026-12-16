@@ -13,13 +13,21 @@
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
-    # Redirect /public/index.php/path?page=1 → /path in a single hop
+    # Redirect /public/index.php/path?page=1 → /path  (old CMS with project root as doc root)
+    RewriteCond %{QUERY_STRING} ^page=1$
+    RewriteRule ^public/index\.php/(.+)$ /$1? [L,R=301]
+
+    # Redirect /public/index.php/path → /path
+    RewriteRule ^public/index\.php/(.+)$ /$1 [L,R=301]
+
+    # Redirect bare /public/index.php → /
+    RewriteRule ^public/index\.php$ / [L,R=301]
+
+    # Redirect index.php/path?page=1 → /path in a single hop (doc root = public/)
     RewriteCond %{QUERY_STRING} ^page=1$
     RewriteRule ^index\.php/(.*)$ /$1? [L,R=301]
 
-    # Redirect /public/index.php/... to clean URL
-    # NOTE: inside public/.htaccess the path is relative to public/, so the
-    # pattern must start with index\.php/ (not public/index\.php/)
+    # Redirect index.php/... to clean URL (doc root = public/)
     RewriteRule ^index\.php/(.*)$ /$1 [L,R=301]
 
     # Redirect /index.php to /
