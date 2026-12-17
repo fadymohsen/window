@@ -46,7 +46,7 @@
 <meta property="article:author" content="{{ $website_settings->title }}">
 <meta property="article:section" content="{{ __('custom.blog') }}">
 @if($blog->keywords)
-@foreach(explode(',', $blog->keywords) as $tag)
+@foreach(array_slice(explode(',', $blog->keywords), 0, 5) as $tag)
 <meta property="article:tag" content="{{ trim($tag) }}">
 @endforeach
 @endif
@@ -180,7 +180,7 @@
                 </div>
             </div>
             <div class="blog-image col-lg-6 mx-auto blog-animate blog-visible">
-                <img loading="lazy" src="{{ $blog->display_image }}" alt="{{ $blog->title ?? '' }}">
+                <img loading="eager" fetchpriority="high" src="{{ $blog->display_image }}" alt="{{ $blog->title ?? '' }}">
             </div>
             <div class="blog-body mt-3">
                 {!! addAltToImages($blog->description, $blog->title ?? '') !!}
