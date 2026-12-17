@@ -8,7 +8,16 @@
 
     $rawTitle = html_entity_decode(View::yieldContent('meta_title'), ENT_QUOTES, 'UTF-8') ?: ($website_settings->title . ' - ' . html_entity_decode(View::yieldContent('title'), ENT_QUOTES, 'UTF-8'));
     $rawTitle = str_replace('وينوو', 'ويندو', $rawTitle);
-    $pageTitle = mb_strlen($rawTitle . $pageSuffix) > 65 ? mb_substr($rawTitle, 0, 62 - mb_strlen($pageSuffix)) . '...' . $pageSuffix : $rawTitle . $pageSuffix;
+    $maxTitleLen = 70;
+    if (mb_strlen($rawTitle . $pageSuffix) > $maxTitleLen) {
+        $pipePos   = mb_strrpos($rawTitle, ' | ');
+        $candidate = ($pipePos !== false && $pipePos >= 20)
+            ? mb_substr($rawTitle, 0, $pipePos)
+            : mb_substr($rawTitle, 0, $maxTitleLen - 3 - mb_strlen($pageSuffix)) . '...';
+        $pageTitle = $candidate . $pageSuffix;
+    } else {
+        $pageTitle = $rawTitle . $pageSuffix;
+    }
 
     $baseDescription = html_entity_decode(View::yieldContent('description'), ENT_QUOTES, 'UTF-8') ?: $website_settings->description;
     $baseDescription = str_replace('وينوو', 'ويندو', $baseDescription);
@@ -63,8 +72,6 @@
 <meta name="twitter:image" content="@yield('display_image', asset('front/images/og-image.jpeg') . '?v=3')">
 <meta property="og:image" content="@yield('display_image', asset('front/images/og-image.jpeg') . '?v=3')">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_SA' : 'en_US' }}">
 <meta property="og:locale:alternate" content="{{ app()->getLocale() === 'ar' ? 'en_US' : 'ar_SA' }}">
 @if($isPaginated)

@@ -106,7 +106,7 @@
     "inLanguage": "{{ LaravelLocalization::getCurrentLocale() }}",
     "speakable": {
         "@type": "SpeakableSpecification",
-        "cssSelector": ["#blog-header h1", ".blog-body > p:first-of-type", ".blog-body > h2"]
+        "cssSelector": ["#blog-header h1", ".blog-body > p", ".blog-body > h2"]
     }
 }
 </script>

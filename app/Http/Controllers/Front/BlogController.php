@@ -62,12 +62,39 @@ class BlogController extends Controller
     {
         abort_if(!$blog->is_published, 404);
 
-        $relatedBlogs = Blog::withTranslation()
-            ->where('is_published', true)
-            ->where('id', '!=', $blog->id)
-            ->latest()
-            ->limit(3)
-            ->get();
+        $locale          = app()->getLocale();
+        $currentKeywords = array_filter(array_map('trim', explode(',', $blog->keywords ?? '')));
+
+        $relatedBlogs = collect();
+
+        if (!empty($currentKeywords)) {
+            $relatedBlogs = Blog::withTranslation()
+                ->where('is_published', true)
+                ->where('id', '!=', $blog->id)
+                ->whereHas('translations', function ($q) use ($currentKeywords, $locale) {
+                    $q->where('locale', $locale)
+                      ->where(function ($inner) use ($currentKeywords) {
+                          foreach (array_slice($currentKeywords, 0, 5) as $keyword) {
+                              $inner->orWhere('keywords', 'like', '%' . $keyword . '%');
+                          }
+                      });
+                })
+                ->latest()
+                ->limit(3)
+                ->get();
+        }
+
+        // Fall back to latest published blogs if fewer than 3 keyword matches
+        if ($relatedBlogs->count() < 3) {
+            $excludeIds = $relatedBlogs->pluck('id')->push($blog->id)->toArray();
+            $fallback   = Blog::withTranslation()
+                ->where('is_published', true)
+                ->whereNotIn('id', $excludeIds)
+                ->latest()
+                ->limit(3 - $relatedBlogs->count())
+                ->get();
+            $relatedBlogs = $relatedBlogs->merge($fallback);
+        }
 
         return view('front.blogs.show', compact('blog', 'relatedBlogs'));
     }
