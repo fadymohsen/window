@@ -17,6 +17,6 @@ class BlogService
 
     public function get_blogs_paginated($perPage = 12)
     {
-        return Blog::withTranslation()->where('is_published', true)->orderByDesc('id')->paginate($perPage);
+        return Blog::withTranslation()->where('is_published', true)->orderByDesc('created_at')->orderByDesc('id')->paginate($perPage);
     }
 }
