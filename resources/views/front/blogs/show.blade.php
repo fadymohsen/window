@@ -57,6 +57,16 @@
     $blogDescription = $blog->description ?? '';
     $plainText = strip_tags($blogDescription);
     $wordCount = str_word_count($plainText) ?: mb_substr_count($plainText, ' ') + 1;
+
+    // Extract YouTube Short embed for VideoObject schema
+    $videoId = null;
+    $videoTitle = null;
+    if (preg_match('/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})"[^>]*?title="([^"]+)"/s', $blogDescription, $vm)) {
+        $videoId = $vm[1];
+        $videoTitle = html_entity_decode($vm[2], ENT_QUOTES, 'UTF-8');
+    } elseif (preg_match('/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/s', $blogDescription, $vm)) {
+        $videoId = $vm[1];
+    }
 @endphp
 <script type="application/ld+json">
 {
@@ -142,6 +152,30 @@
         }@if(!$loop->last),@endif
         @endforeach
     ]
+}
+</script>
+@endif
+
+{{-- VideoObject Schema - auto-extracted from YouTube embed in blog content --}}
+@if($videoId)
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "{{ $videoTitle ?: ($blog->title ?? '') }}",
+    "description": "{{ $blog->meta_description ?: truncatePostAndRemoveImages($blogDescription) }}",
+    "thumbnailUrl": "https://i.ytimg.com/vi/{{ $videoId }}/maxresdefault.jpg",
+    "uploadDate": "{{ $blog->created_at->toIso8601String() }}",
+    "embedUrl": "https://www.youtube.com/embed/{{ $videoId }}",
+    "contentUrl": "https://www.youtube.com/shorts/{{ $videoId }}",
+    "publisher": {
+        "@type": "Organization",
+        "name": "{{ $website_settings->title }}",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "{{ $website_settings->display_logo }}"
+        }
+    }
 }
 </script>
 @endif

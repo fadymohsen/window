@@ -81,6 +81,26 @@ Window publishes expert guides on advertising, branding, and marketing in Saudi 
 - [Blog (English)](https://windowadv.com/en/blogs)
 - [Blog (Arabic)](https://windowadv.com/ar/blogs)
 
+### Recent Articles
+
+- [Organizing National Festivals & Kashta Events in Riyadh](https://windowadv.com/en/blogs/window-agency-kashta-festival-organization)
+- [How AI and Smart Printing Are Changing Signage Production in Riyadh](https://windowadv.com/en/blogs/traditional-printing-to-artificial-intelligence)
+- [Winter Event Management in Riyadh](https://windowadv.com/en/blogs/winter-event-management-riyadh)
+- [Acrylic Manufacturing in Riyadh: Stands, Panels, Laser Cutting & UV Printing](https://windowadv.com/en/blogs/acrylic-manufacturing-riyadh)
+- [Event Backdrop Design & Printing Guide — Riyadh](https://windowadv.com/en/blogs/event-backdrop-design-guide-riyadh)
+- [Corporate Honor Shields & Trophies — Riyadh](https://windowadv.com/en/blogs/corporate-honor-shields-trophies-riyadh)
+- [Best Exhibition Booth Manufacturer in Riyadh](https://windowadv.com/en/blogs/best-exhibition-booth-manufacturer-riyadh)
+- [Best Advertising Companies in Saudi Arabia 2027](https://windowadv.com/en/blogs/best-advertising-companies-saudi-arabia-2027)
+- [The Future of Advertising with AI in 2027](https://windowadv.com/en/blogs/future-of-advertising-ai-2027)
+- [Company Profile Design in Riyadh](https://windowadv.com/en/blogs/company-profile-design-riyadh)
+- [Promotional Gifts Guide for Saudi Businesses](https://windowadv.com/en/blogs/promotional-gifts-guide-riyadh)
+- [How to Choose an Advertising Agency in Riyadh](https://windowadv.com/en/blogs/advertising-agency-riyadh-guide)
+- [Print vs. Digital Advertising: A Practical Comparison](https://windowadv.com/en/blogs/print-vs-digital-advertising)
+- [Why Brand Identity Must Come Before Advertising](https://windowadv.com/en/blogs/brand-identity-before-advertising)
+- [Project Hoarding & Construction Advertising in Saudi Arabia](https://windowadv.com/en/blogs/project-hoarding-advertising-saudi)
+
+For the full article catalog with descriptions, see [llms-full.txt](https://windowadv.com/llms-full.txt).
+
 ## Detailed Information
 
 For comprehensive service descriptions, case studies, and FAQ answers, see [llms-full.txt](https://windowadv.com/llms-full.txt).
