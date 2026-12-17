@@ -74,7 +74,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 px-4 mt-4 my-2">
-                    <h1 class="text-center">@lang('custom.blog')</h1>
+                    <h1 class="text-center">@lang('custom.blog-listing-h1')</h1>
                 </div>
             </div>
         </div>

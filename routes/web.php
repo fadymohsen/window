@@ -10,8 +10,8 @@ Route::get('/', function () {
 
 Route::get('/sitemap.xml', function () {
     $sitemapPath = public_path('sitemap.xml');
-    // Only regenerate if file doesn't exist or is older than 24 hours
-    if (!file_exists($sitemapPath) || filemtime($sitemapPath) < now()->subHours(24)->timestamp) {
+    // Only regenerate if file doesn't exist or is older than 6 hours
+    if (!file_exists($sitemapPath) || filemtime($sitemapPath) < now()->subHours(6)->timestamp) {
         \App\Services\SiteMapService::generate();
     }
     return response()->file($sitemapPath, [

@@ -49,7 +49,7 @@ class SiteMapService
             }
         }
 
-        Blog::whereNotNull('slug')->where('slug', '!=', '')->chunk(100, function ($blogs) use (&$sitemap, $locales) {
+        Blog::where('is_published', true)->whereNotNull('slug')->where('slug', '!=', '')->chunk(100, function ($blogs) use (&$sitemap, $locales) {
             foreach ($blogs as $blog) {
                 foreach ($locales as $locale) {
                     $url = Url::create(self::localizedRoute('front.blogs.show', [$blog->slug], $locale))

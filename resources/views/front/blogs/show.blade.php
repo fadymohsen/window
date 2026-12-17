@@ -170,7 +170,6 @@
     <div class="container blog-container">
         <div class="row">
             <div class="blog-header my-2 mb-3 blog-animate blog-visible">
-                <h2 class="text-center">{{ $blog->meta_title ?: ($blog->title ?? '') }}</h2>
                 <div class="d-flex justify-content-center align-items-center gap-3 flex-wrap mt-2" style="font-size: 0.9rem; color: #999;">
                     <span><i class="fa-solid fa-calendar-days" style="color: #f9a11b;"></i> <time datetime="{{ $blog->created_at->toIso8601String() }}"><bdi>{{ $blog->created_at->format('Y-m-d') }}</bdi></time></span>
                     @if($blog->updated_at->gt($blog->created_at->addDay()))

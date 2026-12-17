@@ -117,6 +117,7 @@ return [
     'contacts-meta-description' => 'Get a free quote from Window Advertising Agency in Riyadh. Call +966592945557 or WhatsApp us for event management, exhibition booths, signage, branding & promotional gifts across Saudi Arabia.',
     'contacts-meta-keywords' => 'contact us, contact us riyadh, contact us saudi arabia, window advertising agency, advertising agency riyadh',
 
+    'blog-listing-h1' => 'Advertising & Marketing Blog',
     'blogs-meta-title' => 'Advertising & Branding Blog | Window Advertising Agency Riyadh',
     'blogs-meta-description' => 'Expert guides on advertising, branding, event management, exhibition booths, signage & promotional gifts in Saudi Arabia — from Window Advertising Agency with 25+ years of Riyadh market expertise.',
     'blogs-meta-keywords' => 'window advertising blog, window advertising blog riyadh, window advertising blog saudi arabia, window advertising agency, advertising agency riyadh',
