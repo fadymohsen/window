@@ -1,0 +1,115 @@
+{
+  "_meta": {
+    "site": "https://windowadv.com",
+    "report_date": "2026-12-22",
+    "tasks": ["D08", "T14"],
+    "purpose": "Post-deployment HTTP verification and GSC validation readiness report"
+  },
+
+  "gsc_issue_categories": [
+
+    {
+      "gsc_issue": "Not found (404)",
+      "task": "D02 / T14",
+      "status": "Ready to validate in GSC",
+      "http_evidence": {
+        "legacy_php_urls": [
+          { "url": "/about.php",      "result": "301 → /about"    },
+          { "url": "/blog.php",       "result": "301 → /ar/blogs" },
+          { "url": "/services.php",   "result": "301 → /services" },
+          { "url": "/contact-us.php", "result": "301 → /contact"  }
+        ],
+        "numeric_id_urls": "Route implemented: /{locale}/services/{id} and /{locale}/blogs/{id} redirect to slug-based URL when record exists; return 404 when no equivalent (correct per D02 spec).",
+        "front_controller_paths": [
+          { "url": "/public/index.php/ar",           "result": "301 → /ar"           },
+          { "url": "/public/index.php/en/services",  "result": "301 → /en/services"  },
+          { "url": "/index.php/ar/about",            "result": "301 → /ar/about"     }
+        ]
+      },
+      "gsc_action": "Submit 'Validate Fix' on the Not found (404) report in GSC → Coverage → Excluded"
+    },
+
+    {
+      "gsc_issue": "Duplicate, Google chose different canonical than user",
+      "task": "D05 / D06 / T14",
+      "status": "Ready to validate in GSC",
+      "http_evidence": {
+        "canonical_tags_verified": [
+          { "url": "/ar/about",    "canonical": "https://windowadv.com/ar/about"    },
+          { "url": "/en/services", "canonical": "https://windowadv.com/en/services" }
+        ],
+        "front_controller_stripped": "canonical tag in _head.blade.php strips /public/index.php/ prefix from all URLs",
+        "page1_stripped": [
+          { "url": "/ar/services?page=1", "result": "301 → /ar/services" },
+          { "url": "/en/blogs?page=1",    "result": "301 → /en/blogs"    }
+        ]
+      },
+      "gsc_action": "Submit 'Validate Fix' on the Duplicate canonical report in GSC → Coverage"
+    },
+
+    {
+      "gsc_issue": "Crawled — currently not indexed",
+      "task": "D08 / T14",
+      "status": "Validation in progress (started pre-deployment per GSC note)",
+      "baseline": {
+        "crawled_not_indexed": { "count": 146, "review_status": "Started" },
+        "discovered_not_indexed": { "count": 3,   "review_status": "Passed" },
+        "indexed_though_blocked": { "count": 0 }
+      },
+      "http_evidence": {
+        "clean_routes_200": [
+          "/ar → 200", "/en → 200",
+          "/ar/services → 200", "/en/blogs → 200",
+          "/ar/about → 200", "/ar/contact → 200"
+        ],
+        "robots_txt": "200 OK — /dashboard/ and /_debugbar/ blocked; all public content allowed; AI crawlers explicitly allowed"
+      },
+      "gsc_action": "Continue monitoring 'Crawled — currently not indexed' in GSC. Re-inspect remaining 146 URLs using URL Inspection tool. Expect improvement within 1-2 crawl cycles (~7-14 days)."
+    },
+
+    {
+      "gsc_issue": "Redirect errors / chains",
+      "task": "D03 / T14",
+      "status": "Ready to validate in GSC",
+      "http_evidence": {
+        "single_hop_verified": [
+          { "url": "/public/index.php/ar",          "hops": 1, "result": "301 → /ar"           },
+          { "url": "/public/index.php/en/services", "hops": 1, "result": "301 → /en/services"  },
+          { "url": "/ar/",                          "hops": 1, "result": "301 → /ar"           }
+        ]
+      },
+      "gsc_action": "Submit 'Validate Fix' on any Redirect error entries in GSC → Coverage"
+    },
+
+    {
+      "gsc_issue": "Blocked by robots.txt",
+      "task": "D04 / T14",
+      "status": "Ready to validate in GSC",
+      "http_evidence": {
+        "robots_txt_200": true,
+        "public_routes_accessible": "/public/* removed from Disallow — legacy redirect sources now crawlable so Google can follow migration 301s",
+        "protected_routes": ["/dashboard/", "/_debugbar/", "/*/services/*/portofoliols/", "/*/blogs/*/*/"]
+      },
+      "gsc_action": "Submit 'Validate Fix' on Blocked by robots.txt report. Confirm /public/ is no longer blocked."
+    }
+  ],
+
+  "gsc_validation_steps": {
+    "url": "https://search.google.com/search-console",
+    "steps": [
+      "1. Open Coverage report (Index → Coverage)",
+      "2. For each issue type listed above: click the issue → click 'Validate Fix'",
+      "3. For 'Crawled not indexed': open URL Inspection → paste each priority URL → 'Request Indexing'",
+      "4. Monitor validation progress over 7-14 days",
+      "5. Re-run this HTTP check script after validation completes to confirm"
+    ]
+  },
+
+  "summary": {
+    "issues_ready_to_validate": ["Not found (404)", "Duplicate canonical", "Redirect errors", "Blocked by robots.txt"],
+    "issues_in_progress": ["Crawled — currently not indexed"],
+    "all_http_fixes_live": true,
+    "deployment_verified": "2026-12-22",
+    "next_check": "2027-01-07"
+  }
+}
