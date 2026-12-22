@@ -1,3 +1,6 @@
+# T08: Root → /ar permanent redirect using mod_alias (fires before mod_rewrite and PHP)
+RedirectMatch 301 ^/?$ https://windowadv.com/ar
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
