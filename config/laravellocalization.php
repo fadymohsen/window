@@ -344,9 +344,7 @@ return [
 
     // URLs which should not be processed, e.g. '/nova', '/nova/*', '/nova-api/*' or specific application URLs
     // Defaults to []
-    // '/' is excluded so the root → /ar 301 in routes/web.php is not intercepted
-    // by LocaleSessionRedirect / LaravelLocalizationRedirectFilter (which default to 302)
-    'urlsIgnored' => ['/skipped', '/'],
+    'urlsIgnored' => ['/skipped'],
 
     'httpMethodsIgnored' => ['POST', 'PUT', 'PATCH', 'DELETE'],
 ];
