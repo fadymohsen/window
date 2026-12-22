@@ -1,8 +1,9 @@
 <?php
 
 // Permanently redirect root URL to Arabic home (T08)
+// Using raw Symfony response to bypass any middleware that might downgrade the status
 Route::get('/', function () {
-    return redirect('/ar', 301);
+    return new \Symfony\Component\HttpFoundation\RedirectResponse('/ar', 301);
 });
 
     include 'front.php';

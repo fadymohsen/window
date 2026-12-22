@@ -14,7 +14,8 @@
     RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
     # T08: Redirect root to Arabic home at server level (guarantees 301 before Laravel middleware)
-    RewriteRule ^$ /ar [L,R=301]
+    # ^/?$ matches both "" and "/" since some Apache configs pass the leading slash
+    RewriteRule ^/?$ /ar [L,R=301]
 
     # Redirect /public/index.php/path?page=1 → /path  (old CMS with project root as doc root)
     RewriteCond %{QUERY_STRING} ^page=1$
