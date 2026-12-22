@@ -71,7 +71,7 @@
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     "headline": "{{ $blog->title ?? '' }}",
     "description": "{{ $blog->meta_description ?: truncatePostAndRemoveImages($blogDescription) }}",
     "image": "{{ $blog->display_image }}",

@@ -1,0 +1,156 @@
+{
+  "_meta": {
+    "site": "https://windowadv.com",
+    "generated": "2026-12-22",
+    "task": "P01 — URL, canonical and hreflang map",
+    "locales": ["ar", "en"],
+    "x_default_locale": "en"
+  },
+  "redirect_only": [
+    {
+      "url": "/",
+      "redirect_to": "/ar",
+      "status": 301,
+      "source": "routes/web.php",
+      "note": "Root URL is not canonical — excluded from sitemap"
+    },
+    {
+      "url": "/ar/",
+      "redirect_to": "/ar",
+      "status": 301,
+      "source": "public/.htaccess",
+      "note": "T13 trailing-slash fix"
+    },
+    {
+      "url": "/en/",
+      "redirect_to": "/en",
+      "status": 301,
+      "source": "public/.htaccess",
+      "note": "T13 trailing-slash fix"
+    }
+  ],
+  "canonical_pages": [
+    {
+      "pattern": "home",
+      "ar":        { "canonical": "https://windowadv.com/ar",        "sitemap_priority": 1.0 },
+      "en":        { "canonical": "https://windowadv.com/en",        "sitemap_priority": 1.0 },
+      "hreflang": [
+        { "lang": "ar",        "href": "https://windowadv.com/ar" },
+        { "lang": "en",        "href": "https://windowadv.com/en" },
+        { "lang": "x-default", "href": "https://windowadv.com/en" }
+      ]
+    },
+    {
+      "pattern": "about",
+      "ar":        { "canonical": "https://windowadv.com/ar/about",  "sitemap_priority": 0.8 },
+      "en":        { "canonical": "https://windowadv.com/en/about",  "sitemap_priority": 0.8 },
+      "hreflang": [
+        { "lang": "ar",        "href": "https://windowadv.com/ar/about" },
+        { "lang": "en",        "href": "https://windowadv.com/en/about" },
+        { "lang": "x-default", "href": "https://windowadv.com/en/about" }
+      ]
+    },
+    {
+      "pattern": "services index",
+      "ar":        { "canonical": "https://windowadv.com/ar/services", "sitemap_priority": 0.9 },
+      "en":        { "canonical": "https://windowadv.com/en/services", "sitemap_priority": 0.9 },
+      "hreflang": [
+        { "lang": "ar",        "href": "https://windowadv.com/ar/services" },
+        { "lang": "en",        "href": "https://windowadv.com/en/services" },
+        { "lang": "x-default", "href": "https://windowadv.com/en/services" }
+      ]
+    },
+    {
+      "pattern": "services/{slug}",
+      "ar":        { "canonical": "https://windowadv.com/ar/services/{slug}", "sitemap_priority": 0.8 },
+      "en":        { "canonical": "https://windowadv.com/en/services/{slug}", "sitemap_priority": 0.8 },
+      "hreflang": [
+        { "lang": "ar",        "href": "https://windowadv.com/ar/services/{slug}" },
+        { "lang": "en",        "href": "https://windowadv.com/en/services/{slug}" },
+        { "lang": "x-default", "href": "https://windowadv.com/en/services/{slug}" }
+      ],
+      "note": "Slug is shared across locales (same slug for ar and en)"
+    },
+    {
+      "pattern": "blogs index",
+      "ar":        { "canonical": "https://windowadv.com/ar/blogs", "sitemap_priority": 0.9 },
+      "en":        { "canonical": "https://windowadv.com/en/blogs", "sitemap_priority": 0.9 },
+      "hreflang": [
+        { "lang": "ar",        "href": "https://windowadv.com/ar/blogs" },
+        { "lang": "en",        "href": "https://windowadv.com/en/blogs" },
+        { "lang": "x-default", "href": "https://windowadv.com/en/blogs" }
+      ],
+      "pagination_note": "Pages 2+ receive noindex,follow and rel=prev/next. Canonical points to paginated URL."
+    },
+    {
+      "pattern": "blogs/{slug}",
+      "ar":        { "canonical": "https://windowadv.com/ar/blogs/{slug}", "sitemap_priority": 0.7 },
+      "en":        { "canonical": "https://windowadv.com/en/blogs/{slug}", "sitemap_priority": 0.7 },
+      "hreflang": [
+        { "lang": "ar",        "href": "https://windowadv.com/ar/blogs/{slug}" },
+        { "lang": "en",        "href": "https://windowadv.com/en/blogs/{slug}" },
+        { "lang": "x-default", "href": "https://windowadv.com/en/blogs/{slug}" }
+      ]
+    },
+    {
+      "pattern": "contact",
+      "ar":        { "canonical": "https://windowadv.com/ar/contact", "sitemap_priority": 0.7 },
+      "en":        { "canonical": "https://windowadv.com/en/contact", "sitemap_priority": 0.7 },
+      "hreflang": [
+        { "lang": "ar",        "href": "https://windowadv.com/ar/contact" },
+        { "lang": "en",        "href": "https://windowadv.com/en/contact" },
+        { "lang": "x-default", "href": "https://windowadv.com/en/contact" }
+      ]
+    }
+  ],
+  "non_localized_pages": [
+    {
+      "url": "/national-day-96",
+      "canonical": "https://windowadv.com/national-day-96",
+      "hreflang": "none — standalone Google Ads landing page, noindex intent",
+      "sitemap": false
+    }
+  ],
+  "legacy_redirects": {
+    "source": "routes/front.php + public/.htaccess",
+    "patterns": [
+      "/services/{slug}           → /ar/services/{slug}  (301)",
+      "/blogs/{slug}              → /ar/blogs/{slug}     (301)",
+      "/services/{id:[0-9]+}      → /ar/services/{slug}  (301, DB lookup)",
+      "/blogs/{id:[0-9]+}         → /ar/blogs/{slug}     (301, DB lookup)",
+      "/{locale}/services/{id}    → /{locale}/services/{slug} (301, DB lookup)",
+      "/{locale}/blogs/{id}       → /{locale}/blogs/{slug}    (301, DB lookup)",
+      "/about.php                 → /about               (301)",
+      "/blogs.php                 → /blogs               (301)",
+      "/blog.php?id=X             → /{locale}/blogs/{slug}    (301, DB lookup)",
+      "/contact-us.php            → /contact             (301)",
+      "/services.php              → /services            (301)",
+      "/portofolio.php?id=X       → /ar/services/{slug}  (301, DB lookup)",
+      "/{locale}/contacts         → /{locale}/contact    (301)",
+      "/national-day-offers       → /{locale}/national-day-offers (301)",
+      "/public/index.php/{path}   → /{path}              (301, .htaccess)",
+      "/index.php/{path}          → /{path}              (301, .htaccess)",
+      "/public/index.php?page=1   → /{path}              (301, .htaccess)",
+      "?page=1 on clean paths     → canonical clean URL  (301, .htaccess)",
+      "www.windowadv.com/*        → windowadv.com/*      (301, .htaccess)",
+      "http://                    → https://             (301, .htaccess)"
+    ]
+  },
+  "canonical_logic": {
+    "source": "resources/views/front/partials/_head.blade.php",
+    "rules": [
+      "Path stripped of leading /public/index.php prefix",
+      "Base URL always https://windowadv.com (config app.url)",
+      "Trailing slash removed except on root /",
+      "Paginated pages (?page=N) include page parameter in canonical",
+      "Page 1 always redirects to canonical clean URL (no ?page=1)"
+    ]
+  },
+  "robots_policy": {
+    "source": "public/robots.txt",
+    "blocked": ["/dashboard/", "/_debugbar/", "/*/services/*/portofoliols/", "/*/blogs/*/*/", "/*?q="],
+    "ai_crawlers_allowed": ["GPTBot", "ChatGPT-User", "Google-Extended", "Googlebot", "ClaudeBot", "anthropic-ai", "Applebot-Extended", "Bytespider", "PerplexityBot", "Cohere-ai", "Meta-ExternalAgent"],
+    "llms_txt": "https://windowadv.com/llms.txt",
+    "llms_full_txt": "https://windowadv.com/llms-full.txt"
+  }
+}
