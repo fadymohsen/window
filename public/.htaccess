@@ -20,6 +20,10 @@ RedirectMatch 301 ^/?$ https://windowadv.com/ar
     # ^/?$ matches both "" and "/" since some Apache configs pass the leading slash
     RewriteRule ^/?$ /ar [L,R=301]
 
+    # Redirect /public/ar and /public/en (bare and sub-paths) → clean locale URLs
+    # Must fire before the index.php rules so /public/ar/services/x → /ar/services/x in one hop
+    RewriteRule ^public/(ar|en)(/.*)?$ /$1$2 [L,R=301,NE]
+
     # Redirect /public/index.php/path?page=1 → /path  (old CMS with project root as doc root)
     RewriteCond %{QUERY_STRING} ^page=1$
     RewriteRule ^public/index\.php/(.+)$ /$1? [L,R=301]

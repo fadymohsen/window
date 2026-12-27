@@ -64,15 +64,7 @@
     "image": "{{ $service->display_image }}",
     "url": "{{ route('front.services.show', $service) }}",
     "provider": {
-        "@type": "LocalBusiness",
-        "name": "{{ $website_settings->title }}",
-        "url": "{{ url('/') }}",
-        "telephone": "{{ $website_settings->phone_number }}",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Riyadh",
-            "addressCountry": "SA"
-        }
+        "@id": "{{ rtrim(config('app.url'), '/') }}/#organization"
     },
     "areaServed": {
         "@type": "City",
@@ -92,39 +84,6 @@
         "@type": "SpeakableSpecification",
         "cssSelector": ["#services-header h1", ".service-body > p:first-of-type", ".service-body > h2"]
     }
-}
-</script>
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": "{{ route('front.services.show', $service) }}#faqpage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "{{ app()->getLocale() === 'ar' ? 'ما هي خدمة ' . ($service->title ?? '') . '؟' : 'What is the ' . ($service->title ?? '') . ' service?' }}",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "{{ app()->getLocale() === 'ar' ? 'خدمة ' . ($service->title ?? '') . ' من ويندو للدعاية والاعلان تقدم حلولاً احترافية ومبتكرة تناسب احتياجات عملك. نعمل مع فريق متخصص بخبرة تفوق 25 عاماً لتقديم أفضل النتائج في الرياض والسعودية.' : 'The ' . ($service->title ?? '') . ' service from Window Advertising offers professional and innovative solutions tailored to your business needs. Our specialized team with 25+ years of experience delivers the best results in Riyadh and Saudi Arabia.' }}"
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "{{ app()->getLocale() === 'ar' ? 'كم تكلفة خدمة ' . ($service->title ?? '') . '؟' : 'How much does ' . ($service->title ?? '') . ' cost?' }}",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "{{ app()->getLocale() === 'ar' ? 'تختلف تكلفة خدمة ' . ($service->title ?? '') . ' حسب متطلبات المشروع وحجمه. نقدم عروض أسعار مجانية ومخصصة لكل عميل. تواصل معنا للحصول على عرض سعر مناسب لميزانيتك.' : 'The cost of ' . ($service->title ?? '') . ' varies depending on project requirements and scope. We provide free, customized quotes for each client. Contact us to get a quote that fits your budget.' }}"
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "{{ app()->getLocale() === 'ar' ? 'لماذا أختار ويندو للدعاية والاعلان لخدمة ' . ($service->title ?? '') . '؟' : 'Why choose Window Advertising for ' . ($service->title ?? '') . '?' }}",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "{{ app()->getLocale() === 'ar' ? 'ويندو للدعاية والاعلان شركة رائدة في الرياض بخبرة تفوق 25 عاماً وأكثر من 2000 عميل و5000 مشروع منجز. نتميز بالجودة العالية والالتزام بالمواعيد وأسعار تنافسية في السعودية.' : 'Window Advertising is a leading agency in Riyadh with 25+ years of experience, 2000+ clients, and 5000+ completed projects. We stand out for high quality, on-time delivery, and competitive pricing in Saudi Arabia.' }}"
-            }
-        }
-    ]
 }
 </script>
 @endsection

@@ -12,11 +12,12 @@
     $baseUrl = rtrim(config('app.url'), '/');
 @endphp
 
-{{-- Organization Schema (all pages) --}}
+{{-- Combined Organization + AdvertisingAgency (LocalBusiness) Schema --}}
+{{-- Single entity with stable @id to prevent Google counting duplicate Organization/LocalBusiness entities --}}
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["AdvertisingAgency", "Organization"],
     "@id": "{{ $baseUrl }}/#organization",
     "name": "{{ $website_settings->title }}",
     "alternateName": ["Window Advertising", "Window Advertising Agency", "ويندو للدعاية والإعلان", "وكالة ويندو"],
@@ -54,6 +55,11 @@
         "addressCountry": "SA",
         "streetAddress": "{{ $website_settings->location }}"
     },
+    "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "24.7136",
+        "longitude": "46.6753"
+    },
     "contactPoint": [{
         "@type": "ContactPoint",
         "telephone": "{{ $website_settings->phone_number }}",
@@ -67,6 +73,27 @@
         "availableLanguage": ["Arabic", "English"],
         "areaServed": "SA"
     }],
+    "priceRange": "$$",
+    "currenciesAccepted": "SAR",
+    "paymentAccepted": "Cash, Bank Transfer",
+    "areaServed": [
+        {
+            "@type": "Country",
+            "name": "Saudi Arabia",
+            "sameAs": "https://en.wikipedia.org/wiki/Saudi_Arabia"
+        },
+        {
+            "@type": "City",
+            "name": "Riyadh",
+            "sameAs": "https://en.wikipedia.org/wiki/Riyadh"
+        }
+    ],
+    "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "09:00",
+        "closes": "18:00"
+    },
     "knowsAbout": [
         "Advertising",
         "Event Management",
@@ -86,57 +113,6 @@
     ],
     "knowsLanguage": ["ar", "en"],
     "slogan": "{{ app()->getLocale() === 'ar' ? 'أكثر من 25 عامًا من الخبرة في الدعاية والإعلان' : 'Over 25 years of advertising excellence' }}",
-    "sameAs": {!! json_encode($sameAs) !!}
-}
-</script>
-
-{{-- LocalBusiness / AdvertisingAgency Schema (all pages) --}}
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "AdvertisingAgency",
-    "@id": "{{ $baseUrl }}/#localbusiness",
-    "name": "{{ $website_settings->title }}",
-    "alternateName": "Window Advertising Agency",
-    "url": "{{ $baseUrl }}",
-    "logo": "{{ asset('android-chrome-512x512.png') }}",
-    "image": "{{ asset('front/images/og-image.jpeg') }}",
-    "description": "{{ $website_settings->description }}",
-    "email": "{{ $website_settings->email }}",
-    "telephone": "{{ $website_settings->phone_number }}",
-    "priceRange": "$$",
-    "currenciesAccepted": "SAR",
-    "paymentAccepted": "Cash, Bank Transfer",
-    "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Riyadh",
-        "addressRegion": "Riyadh Province",
-        "addressCountry": "SA",
-        "streetAddress": "{{ $website_settings->location }}"
-    },
-    "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "24.7136",
-        "longitude": "46.6753"
-    },
-    "areaServed": [
-        {
-            "@type": "Country",
-            "name": "Saudi Arabia",
-            "sameAs": "https://en.wikipedia.org/wiki/Saudi_Arabia"
-        },
-        {
-            "@type": "City",
-            "name": "Riyadh",
-            "sameAs": "https://en.wikipedia.org/wiki/Riyadh"
-        }
-    ],
-    "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-        "opens": "09:00",
-        "closes": "18:00"
-    },
     "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "{{ app()->getLocale() === 'ar' ? 'خدمات ويندو للدعاية والإعلان' : 'Window Advertising Services' }}",

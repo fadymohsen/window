@@ -49,7 +49,17 @@ class SiteMapService
             }
         }
 
-        Blog::where('is_published', true)->whereNotNull('slug')->where('slug', '!=', '')->chunk(100, function ($blogs) use (&$sitemap, $locales) {
+        // Exclude blog slugs that are redirect sources — their URLs return 301s, not 200s
+        $redirectedBlogSlugs = \Illuminate\Support\Facades\DB::table('slug_redirects')
+            ->where('type', 'blog')
+            ->pluck('from_slug')
+            ->all();
+
+        Blog::where('is_published', true)
+            ->whereNotNull('slug')
+            ->where('slug', '!=', '')
+            ->whereNotIn('slug', $redirectedBlogSlugs)
+            ->chunk(100, function ($blogs) use (&$sitemap, $locales) {
             foreach ($blogs as $blog) {
                 foreach ($locales as $locale) {
                     $url = Url::create(self::localizedRoute('front.blogs.show', [$blog->slug], $locale))
